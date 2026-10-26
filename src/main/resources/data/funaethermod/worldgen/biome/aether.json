@@ -1,0 +1,51 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+
+  "effects": {
+    "music": {
+      "sound": "funaethermod:aether_ambient",
+      "min_delay": 8400,
+      "max_delay": 9400,
+      "replace_current_music": false
+    },
+    "sky_color": 7907327,
+    "fog_color": 12638463,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "grass_color": 3997440,
+    "foliage_color": 5874943
+  },
+
+  "spawners": {
+    "creature": [],
+
+    "monster": []
+  },
+
+  "spawn_costs": {},
+
+  "carvers": {
+    "air": [],
+    "liquid": []
+  },
+
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_plains",
+      "minecraft:patch_grass_plain",
+      "minecraft:flower_plain"
+    ],
+    [],
+    [],
+    []
+  ]
+}

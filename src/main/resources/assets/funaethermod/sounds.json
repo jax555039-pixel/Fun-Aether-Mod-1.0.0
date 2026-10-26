@@ -1,0 +1,118 @@
+{
+  "real_ambient": {
+    "sounds": [
+      "funaethermod:real_ambient"
+    ]
+  },
+
+  "real_glitch": {
+    "sounds": [
+      "funaethermod:real_glitch"
+    ]
+  },
+
+  "real_transform": {
+    "sounds": [
+      "funaethermod:real_transform"
+    ]
+  },
+
+  "entity2020_ambient": {
+    "sounds": [
+      "funaethermod:entity2020_ambient"
+    ]
+  },
+
+  "entity2020attack": {
+    "sounds": [
+      "funaethermod:entity2020attack"
+    ]
+  },
+
+  "fake_ambient": {
+    "sounds": [
+      "funaethermod:fake_ambient"
+    ]
+  },
+
+  "poorboy_cry": {
+    "sounds": [
+      {
+        "name": "funaethermod:poorboy_cry",
+        "stream": false
+      }
+    ]
+  },
+
+  "trick_ambient": {
+    "sounds": [
+      "funaethermod:trick_ambient"
+    ]
+  },
+
+  "fake_chase": {
+    "sounds" : [
+      "funaethermod:fake_chase"
+    ]
+  },
+
+  "aether_ambient": {
+    "sounds": [
+      "funaethermod:aether_ambient"
+    ]
+  },
+
+  "hollow_ambient": {
+    "sounds": [
+      "funaethermod:hollow_ambient"
+    ]
+  },
+
+  "random_entity2020_countdown": {
+    "sounds": [
+      "funaethermod:random_entity2020_countdown"
+    ]
+  },
+
+  "gluttony_ambient": {
+    "sounds": [
+      "funaethermod:gluttony_ambient"
+    ]
+  },
+
+  "spore_ambient": {
+    "sounds": [
+      "funaethermod:spore_ambient"
+    ]
+  },
+
+  "entity_player_breath": {
+    "sounds": [
+      "funaethermod:entity_player_breath"
+    ]
+  },
+
+  "real_flesh_settel": {
+    "sounds": [
+      "funaethermod:real_flesh_settel"
+    ]
+  },
+
+  "fake_breath_try": {
+    "sounds": [
+      "funaethermod:fake_breath_try"
+    ]
+  },
+
+  "corrupt_chase": {
+    "sounds": [
+      "funaethermod:corrupt_chase"
+    ]
+  },
+
+  "corrupt_screen_flash": {
+    "sounds": [
+      "funaethermod:corrupt_screen_flash"
+    ]
+  }
+}
