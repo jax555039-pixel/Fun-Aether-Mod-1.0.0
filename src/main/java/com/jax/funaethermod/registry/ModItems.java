@@ -66,6 +66,24 @@ public class ModItems {
                     )
             );
 
+            public static final RegistryObject<Item> SPACE_OCEAN_PORTAL =
+            ITEMS.register(
+                    "space_ocean_portal",
+                    () -> new BlockItem(
+                            ModBlocks.SPACE_OCEAN_PORTAL.get(),
+                            new Item.Properties()
+                    )
+            );
+
+    public static final RegistryObject<Item> CHAPEL_PORTAL =
+            ITEMS.register(
+                    "chapel_portal",
+                    () -> new BlockItem(
+                            ModBlocks.CHAPEL_PORTAL.get(),
+                            new Item.Properties()
+                    )
+            );
+
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

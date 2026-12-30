@@ -1,4 +1,3 @@
-
 package com.jax.funaethermod.world;
 
 import java.util.Map;
@@ -27,6 +26,24 @@ public class StructureManager {
     private static final int MIN_STRUCTURE_DISTANCE_CHUNKS = 12;
     private static final int MAX_PLACEMENT_ATTEMPTS = 5000;
 
+    private static long lastSpaceOceanAttemptTick = Long.MIN_VALUE;
+
+    private static long lastPurgatoryAttemptTick = Long.MIN_VALUE;
+
+    // AETHER
+
+    //defualts
+    // 20
+    // 150
+    // 12
+    //tests
+    //0
+    //10
+    //3
+private static final int AETHER_SPAWN_EXCLUSION_CHUNKS = 20;
+private static final int AETHER_MAX_SPAWN_DISTANCE_CHUNKS = 150;
+private static final int AETHER_MIN_STRUCTURE_DISTANCE_CHUNKS = 12;
+
     // HAVEN
     private static final String HAVEN_ISLAND = "haven_island";
 
@@ -40,6 +57,18 @@ public class StructureManager {
     private static final String NORMAL_ISLAND = "subsequence_island";
     private static final String CORRUPTED_ISLAND = "subsequence_corrupted_island";
     private static final String PORTAL_ISLAND = "subsequence_portal_island";
+
+    // AETHER
+    private static final String MY_HOME = "my_home";
+
+    // SPACE OCEAN
+    private static final String SPACE_OCEAN_EXIT = "space_ocean_exit";
+    private static final String SPACE_OCEAN_REPORT_OFFICE_1 = "space_ocean_report_office_1";
+
+    // PURGATORY
+    private static final String SPACE_OCEAN_ENTRANCE = "space_ocean_entrance";
+
+    
 
     // OVERWORLD
     private static final String SPAWN_STRUCTURE = "spawn";
@@ -58,6 +87,15 @@ public class StructureManager {
     private static final ResourceLocation SUBSEQUENCE_DIMENSION =
             new ResourceLocation(FunAetherMod.MODID, "subsequence");
 
+            private static final ResourceLocation AETHER_DIMENSION =
+        new ResourceLocation(FunAetherMod.MODID, "aether");
+
+        private static final ResourceLocation SPACE_OCEAN_DIMENSION =
+            new ResourceLocation(FunAetherMod.MODID, "space_ocean");
+
+        private static final ResourceLocation PURGATORY_DIMENSION =
+        new ResourceLocation(FunAetherMod.MODID, "purgatory");
+
     /*
      * Prevent repeated placement attempts every game tick.
      * Missing structures will be retried periodically.
@@ -72,6 +110,14 @@ public class StructureManager {
         ResourceLocation dimension =
                 level.dimension().location();
 
+                /*
+        * Aether dimension.
+ */
+        if (dimension.equals(AETHER_DIMENSION)) {
+        generateAetherStructures(level);
+        return;
+        }
+
         /*
          * Overworld structures.
          */
@@ -79,6 +125,14 @@ public class StructureManager {
             generateOverworldStructures(level);
             return;
         }
+
+        /*
+ * Purgatory dimension.
+ */
+if (dimension.equals(PURGATORY_DIMENSION)) {
+    generatePurgatoryStructures(level);
+    return;
+}
 
         /*
          * Haven dimension.
@@ -109,6 +163,10 @@ public class StructureManager {
          * the player explores.
          */
         if (dimension.equals(SUBSEQUENCE_DIMENSION)) {
+            return;
+        }
+        if (dimension.equals(SPACE_OCEAN_DIMENSION)) {
+            generateSpaceOceanStructures(level);
             return;
         }
     }
@@ -235,13 +293,21 @@ public class StructureManager {
              * Use the surface height instead of a fixed Y.
              */
             int worldX = chunkX * 16 + 8;
-            int worldZ = chunkZ * 16 + 8;
+                int worldZ = chunkZ * 16 + 8;
 
-            int worldY = level.getHeight(
-                    Heightmap.Types.WORLD_SURFACE,
-                    worldX,
-                    worldZ
-            );
+        // Ensure the selected chunk has generated.
+                level.getChunk(chunkX, chunkZ);
+
+        int worldY = level.getHeight(
+        Heightmap.Types.WORLD_SURFACE,
+        worldX,
+        worldZ
+        );
+
+// Reject locations below the minimum surface height.
+if (worldY < 64) {
+    continue;
+        }
 
             BlockPos position =
                     new BlockPos(worldX, worldY, worldZ);
@@ -404,6 +470,242 @@ public class StructureManager {
                 }
         }
 
+
+/*
+ * Generates Space Ocean structures.
+ */
+private static void generateSpaceOceanStructures(ServerLevel level) {
+
+        long currentTick = level.getGameTime();
+
+if (lastSpaceOceanAttemptTick != Long.MIN_VALUE
+        && currentTick - lastSpaceOceanAttemptTick < 100) {
+    return;
+}
+
+lastSpaceOceanAttemptTick = currentTick;
+    SpaceOceanStructureSavedData data =
+            SpaceOceanStructureSavedData.get(level);
+
+    BlockPos spawn = level.getSharedSpawnPos();
+
+    int spawnChunkX = Math.floorDiv(spawn.getX(), 16);
+    int spawnChunkZ = Math.floorDiv(spawn.getZ(), 16);
+
+    generateSpaceOceanStructure(
+            level,
+            data,
+            SPACE_OCEAN_EXIT,
+            20,
+            spawnChunkX,
+            spawnChunkZ
+    );
+
+    generateSpaceOceanStructure(
+            level,
+            data,
+            SPACE_OCEAN_REPORT_OFFICE_1,
+            0,
+            spawnChunkX,
+            spawnChunkZ
+    );
+}
+
+/*
+ * Generates one Space Ocean structure at a random location.
+ */
+private static void generateSpaceOceanStructure(
+        ServerLevel level,
+        SpaceOceanStructureSavedData data,
+        String structureName,
+        int minimumSpawnDistance,
+        int spawnChunkX,
+        int spawnChunkZ
+) {
+
+    int maxCount = structureName.equals(SPACE_OCEAN_EXIT) ? 20 : 40;
+
+    if (data.getGeneratedCount(structureName) >= maxCount) {
+        return;
+    }
+
+    int chunkX = spawnChunkX + level.random.nextInt(301) - 150;
+int chunkZ = spawnChunkZ + level.random.nextInt(301) - 150;
+
+long dx = (long) chunkX - spawnChunkX;
+long dz = (long) chunkZ - spawnChunkZ;
+
+long distanceSquared = dx * dx + dz * dz;
+
+// Maximum distance: 150 chunks.
+if (distanceSquared > 150L * 150L) {
+    return;
+}
+
+// Exit structures must be at least 20 chunks from spawn.
+if (minimumSpawnDistance > 0
+        && distanceSquared < (long) minimumSpawnDistance * minimumSpawnDistance) {
+    return;
+}
+
+int x = chunkX * 16 + level.random.nextInt(16);
+int z = chunkZ * 16 + level.random.nextInt(16);
+
+BlockPos position = new BlockPos(x, -28, z);
+
+boolean success = StructureLoader.loadStructure(
+        level,
+        structureName,
+        position
+);
+
+if (success) {
+    data.setGenerated(structureName, position);
+
+    System.out.println(
+            "[FunAetherMod] Space Ocean structure generated: "
+                    + structureName + " at " + position
+    );
+}
+}
+
+
+       
+/*
+ * Generates Aether structures at random locations.
+ */
+private static void generateAetherStructures(ServerLevel level) {
+
+    AetherStructureSavedData data =
+            AetherStructureSavedData.get(level);
+
+    BlockPos spawn = level.getSharedSpawnPos();
+
+    int spawnChunkX = Math.floorDiv(spawn.getX(), 16);
+    int spawnChunkZ = Math.floorDiv(spawn.getZ(), 16);
+
+    generateAetherStructure(
+            level,
+            data,
+            MY_HOME,
+            spawnChunkX,
+            spawnChunkZ
+    );
+}
+
+
+
+
+/*
+ * Finds a valid random location for an Aether structure.
+ */
+private static void generateAetherStructure(
+        ServerLevel level,
+        AetherStructureSavedData data,
+        String structureName,
+        int spawnChunkX,
+        int spawnChunkZ
+) {
+
+    if (data.isGenerated(structureName)) {
+        return;
+    }
+
+    for (int attempt = 0;
+         attempt < MAX_PLACEMENT_ATTEMPTS;
+         attempt++) {
+
+        int chunkX = spawnChunkX
+                + level.random.nextInt(
+                        AETHER_MAX_SPAWN_DISTANCE_CHUNKS * 2 + 1
+                )
+                - AETHER_MAX_SPAWN_DISTANCE_CHUNKS;
+
+        int chunkZ = spawnChunkZ
+                + level.random.nextInt(
+                        AETHER_MAX_SPAWN_DISTANCE_CHUNKS * 2 + 1
+                )
+                - AETHER_MAX_SPAWN_DISTANCE_CHUNKS;
+
+        if (!isFarEnough(
+                chunkX,
+                chunkZ,
+                spawnChunkX,
+                spawnChunkZ,
+                AETHER_SPAWN_EXCLUSION_CHUNKS
+        )) {
+            continue;
+        }
+
+        boolean tooClose = false;
+
+        for (BlockPos existing : data.getPositions().values()) {
+
+            int existingChunkX =
+                    Math.floorDiv(existing.getX(), 16);
+
+            int existingChunkZ =
+                    Math.floorDiv(existing.getZ(), 16);
+
+            if (!isFarEnough(
+                    chunkX,
+                    chunkZ,
+                    existingChunkX,
+                    existingChunkZ,
+                    AETHER_MIN_STRUCTURE_DISTANCE_CHUNKS
+            )) {
+                tooClose = true;
+                break;
+            }
+        }
+
+        if (tooClose) {
+            continue;
+        }
+
+        int worldX = chunkX * 16 + 8;
+        int worldZ = chunkZ * 16 + 8;
+
+        int surfaceY = level.getHeight(
+                Heightmap.Types.WORLD_SURFACE,
+                worldX,
+                worldZ
+        );
+
+        int worldY = Math.max(180, surfaceY);
+
+        BlockPos position =
+                new BlockPos(worldX, worldY, worldZ);
+
+        boolean success = StructureLoader.loadStructure(
+                level,
+                structureName,
+                position
+        );
+
+        if (success) {
+
+            data.setGenerated(structureName, position);
+
+            System.out.println(
+                    "[FunAetherMod] Generated Aether structure "
+                            + structureName
+                            + " at "
+                            + position
+            );
+        }
+
+        return;
+    }
+
+    System.out.println(
+            "[FunAetherMod] Could not find a valid location for "
+                    + structureName
+                    + " in the Aether."
+    );
+}
+
+
     /*
      * Generates one Subsequence cell.
      */
@@ -472,4 +774,119 @@ public class StructureManager {
             );
         }
     }
+
+
+/*
+ * Generates Space Ocean entrances in Purgatory.
+ */
+private static void generatePurgatoryStructures(ServerLevel level) {
+
+    long currentTick = level.getGameTime();
+
+    if (lastPurgatoryAttemptTick != Long.MIN_VALUE
+            && currentTick - lastPurgatoryAttemptTick < 100) {
+        return;
+    }
+
+    lastPurgatoryAttemptTick = currentTick;
+
+    PurgatoryStructureSavedData data =
+            PurgatoryStructureSavedData.get(level);
+
+    BlockPos spawn = level.getSharedSpawnPos();
+
+    int spawnChunkX = Math.floorDiv(spawn.getX(), 16);
+    int spawnChunkZ = Math.floorDiv(spawn.getZ(), 16);
+
+    generatePurgatoryEntrance(
+            level,
+            data,
+            spawnChunkX,
+            spawnChunkZ
+    );
+}
+
+/*
+ * Finds a random valid location for the entrance.
+ */
+private static void generatePurgatoryEntrance(
+        ServerLevel level,
+        PurgatoryStructureSavedData data,
+        int spawnChunkX,
+        int spawnChunkZ
+) {
+
+    for (int attempt = 0; attempt < 100; attempt++) {
+
+        int chunkX = spawnChunkX
+                + level.random.nextInt(301) - 150;
+
+        int chunkZ = spawnChunkZ
+                + level.random.nextInt(301) - 150;
+
+        long dx = (long) chunkX - spawnChunkX;
+        long dz = (long) chunkZ - spawnChunkZ;
+
+        long distanceSquared = dx * dx + dz * dz;
+
+        // At least 20 chunks from spawn.
+        if (distanceSquared < 20L * 20L) {
+            continue;
+        }
+
+        // No more than 150 chunks from spawn.
+        if (distanceSquared > 150L * 150L) {
+            continue;
+        }
+
+        // Determine the 100x100 chunk region.
+        int regionX = Math.floorDiv(chunkX, 100);
+        int regionZ = Math.floorDiv(chunkZ, 100);
+
+        // Maximum 20 entrances in each region.
+        if (data.getGeneratedCountInRegion(
+                regionX,
+                regionZ
+        ) >= 20) {
+            continue;
+        }
+
+        int worldX = chunkX * 16 + 8;
+        int worldZ = chunkZ * 16 + 8;
+
+        level.getChunk(chunkX, chunkZ);
+
+        int worldY = level.getHeight(
+                Heightmap.Types.WORLD_SURFACE,
+                worldX,
+                worldZ
+        );
+
+        BlockPos position = new BlockPos(
+                worldX,
+                worldY,
+                worldZ
+        );
+
+        boolean success = StructureLoader.loadStructure(
+                level,
+                SPACE_OCEAN_ENTRANCE,
+                position
+        );
+
+        if (success) {
+
+            data.setGenerated(position);
+
+            System.out.println(
+                    "[FunAetherMod] Generated space_ocean entrance at "
+                            + position
+            );
+        
+
+        return;
+    }
+}
+
+}
 }

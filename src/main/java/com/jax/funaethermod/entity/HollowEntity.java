@@ -93,6 +93,7 @@ public class HollowEntity extends PathfinderMob {
             int outcome = this.getRandom().nextInt(4);
 
             if (outcome < 3) {
+                this.discard();
                 serverPlayer.connection.disconnect(
                     Component.literal("NIRVANA")
                 );

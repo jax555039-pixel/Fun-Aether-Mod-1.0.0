@@ -97,6 +97,7 @@ public class SporeEntity extends PathfinderMob {
         }
 
         if (this.distanceTo(player) <= 5.0F && player instanceof ServerPlayer serverPlayer) {
+            this.discard();
         serverPlayer.connection.disconnect(
             Component.literal("error.disconnected.O#QF#")
         );

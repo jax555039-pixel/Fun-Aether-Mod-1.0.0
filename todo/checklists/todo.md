@@ -1,19 +1,11 @@
 # Fun Aether Mod TODO
 **Version:** 1.0.0  
-**Last Updated:** October 16, 2026
 
 ---
 
 ## Current Development Notes
 
 - None
-
-10/16/26
-
-- [ ]
-- [ ]
-- [ ]
-- [ ]
 
 ---
 
@@ -22,8 +14,8 @@
 ## Bug Fixes
 
 - [x] Add return portals in SD1-CA.
-- [ ] Fix fake player names and rework their behavior.
-- [ ] Fix Fake so that he floats.
+- [x] Fix fake player names and rework their behavior.
+- [x] Fix Fake so that he floats.
 
 ## Entity Reworks
 
@@ -51,14 +43,14 @@
     - [x] sd1-ca
     - [ ] SD2-FALSE — True, but evil.
     - [ ] SD3-HELL — Haven, but evil.
-    - [ ] SD4-PAST — Wasteland version of Purgatory.
+    - [x] SD4-PAST — Wasteland version of Purgatory.
     - [ ] True.
     - [ ] If Only We Were There.
     - [ ] 202020202020202020202020.
     - [x] space.column.
     - [x] space.jupiter.
     - [x] space.EHXR1.
-    - [ ] Chapel.
+    - [x] Chapel.
     - [ ] Falsesafehouse.
     - [ ] I Wish He Was Here.
     - [ ] Reality.
@@ -83,11 +75,11 @@
 - [ ] Add new Aether structures to the structure-loading system.
   - Use the same generation rules as the house, tower, and spawn structures.
 - [ ] Add a lore structure in the Aether.
-- [ ] xXkixkerXx.
+- [x] xXkixkerXx.
 - [ ] xXcreateXx.
 - [ ] xXtrixxXx.
-- [ ] Xeno1231232.
-- [ ] xXfakeshadowXx.
+- [x] Xeno1231232.
+- [x] xXfakeshadowXx.
 - [x] myhome.
 - [ ] xXxHO11OWxXx.
 - [ ] xXrealizationXx.
@@ -95,7 +87,7 @@
 - [ ] x_xcogntiox_x.
 - [ ] logcenter.
 - [ ] findmeinhim_1.
-- [ ] aether_1.
+- [ ] aether_1. 
 - [ ] 20_20.
 - [ ] ALTER — Chapel entrance.
 - [x] HELL — island for HELL dimension
@@ -105,14 +97,14 @@
 # 3. Dimensions
 
 - [ ] SD2-FALSE — True, but evil.
-- [ ] SD3-HELL — Haven, but evil.
+- [x] SD3-HELL — Haven, but evil.
 - [ ] SD4-PAST — Wasteland version of Purgatory.
 - [ ] True.
 - [ ] If Only We Were There.
 - [ ] 202020202020202020202020.
 - [ ] space.column.
-- [ ] space.jupiter.
-- [ ] space.EHXR1.
+- [ ] space.ocean.
+- [ ] space.fungi.
 - [ ] Chapel.
 - [ ] Falsesafehouse.
 - [ ] I Wish He Was Here.
@@ -126,7 +118,7 @@
 # 4. Entities
 
 - [ ] Unknown.
-- [ ] Remember.
+- [x] Remember.
 - [ ] Realize.
 - [x] Hollow.
 - [ ] Creator.
@@ -152,7 +144,14 @@
   - Technically a structure, but considered a sub-anomaly because it acts as Entity 2020's heart.
   - Will have a dedicated dimension where it spawns, most likely space.column.
 - [ ] Mourner.
-
+  - [ ] Player approaches Mourner.
+  - [ ] Mourner stares at the player.
+  - [ ] Randomly select one of three outcomes:
+    - [ ] **Outcome 1 — Game Freeze:** 33% chance to freeze Minecraft and crash/close the game.
+    - [ ] **Outcome 2 — Despawn:** 33% chance to do nothing and despawn.
+    - [ ] **Outcome 3 — Chase:** 33% chance to chase the player, display a hollowed-out Steve face with the text "Beautiful, isn't he?", then crash/close Minecraft.
+  - [ ] Implement controlled game freezing and shutdown behavior.
+  - [ ] Ensure the face and message display before the game closes.
 ---
 
 # 6. Lore
@@ -201,11 +200,13 @@
 
 - [x] Add return portals in SD1-CA.
 - [ ] Make return portals generate randomly.
+- [ ] make it so that when you jumb into the void in the aether it teleports you to sd1-ca
 
 ## Entity Spawner
 
-- [ ] Prevent the entity spawner from spawning entities before Day 2.
-- [ ] Add a config option to slow down or speed up entity spawning.
+- [x] Prevent the entity spawner from spawning entities before Day 2.
+- [x] Add a config option to slow down or speed up entity spawning.
+- [ ] make every entity have their own chance instead of a global 30% aggressive world modes will raise these chances by 15%
 
 ## Technical Features
 
@@ -214,9 +215,15 @@
 - [ ] File Creation Event.
   - Creates `.txt` files containing hidden links to ARG episodes, images, and general videos.
 
+  # 8. CONFIG
+  - [ ] anti `.txt` file creation
+  - [x] slow down or speed up the rate of entity spawner
+  - [x] when player starts a new world ask the player if they want "aggressive mode (faster entity spawning and events) good for single video playthroughs" or "ARG mode (intended pace) good for a series or anyone who just wants slow burn" 
+  - [ ] each entity has a configurable chance in the config
+
 ---
 
-# 8. Events & Sound Events
+# 9. Events & Sound Events
 
 ## Entity Spawn Sound Events
 
@@ -229,9 +236,25 @@
     - `real.flesh.settling`
     - `2020.glitch`
 
+- [x] Random slowed down minecraft music event
+at random a dedicated entity called soundentity (its the same as entity spawner) will play a minecraft song from 1.4.2 but slowed down
+- [x]
+ • Minecraft (Calm 1)
+• Clark (Calm 2)
+• Sweden (Calm 3)
+• Subwoofer Lullaby (Hal 1)
+• Living Mice (Hal 2)
+• Haggstrom (Hal 3)
+• Danny (Hal 4)
+• Key (Nuance 1)
+• Oxygène (Nuance 2)
+• Dry Hands (Piano 1)
+• Wet Hands (Piano 2)
+• Mice on Venus (Piano 3)
+
 ---
 
-# 9. Entity 2020 Boss Fight
+# 10. Entity 2020 Boss Fight
 
 ## Phase 1
 
@@ -251,13 +274,19 @@
 
 ---
 
-# 10. Small Features
+# 11. Small Features
 
 ## Random Kicks
 
 - [ ] `err.kicked.2020`
 - [ ] `err.kicked.impure`
-- [ ] `err.kicked.youmustnotbehere`
+- [ ] `err.kicked.youmustnotbehere
+
+# MUSIC DISCS
+- [ ] kedo cell log num1 (entity 2020 study 1)
+- [ ] kedo cell log num2 ()
+- [ ] kedo cell log num3 ()
+- [ ] kedo cell log num4 ()
 
 ## Honorable Mentions
 
@@ -266,7 +295,7 @@
 
 ---
 
-# 11. Easter Eggs
+# 12. Easter Eggs
 
 - [ ] Entity 4747 (Trump).
 - [ ] That Thing.
@@ -274,7 +303,25 @@
 
 ---
 
-# 12. ARG — Act I
+# 13. ARG — Act I
+
+## Production
+
+- [ ] Actors for all players.
+- [x] Episode 1.
+- [x] Episode 2.
+- [ ] Episode 3.
+- [ ] Episode 4.
+- [ ] Episode 5.
+- [ ] Episode 6.
+- [ ] Episode 7.
+- [ ] Episode 8.
+- [ ] Episode 9.
+- [ ] Episode 10.
+
+---
+
+# 14. ARG — Act II
 
 ## Production
 
@@ -292,7 +339,7 @@
 
 ---
 
-# 13. ARG — Act II
+# 15. ARG — Act III
 
 ## Production
 
@@ -310,25 +357,12 @@
 
 ---
 
-# 14. ARG — Act III
-
-## Production
-
-- [ ] Actors for all players.
-- [ ] Episode 1.
-- [ ] Episode 2.
-- [ ] Episode 3.
-- [ ] Episode 4.
-- [ ] Episode 5.
-- [ ] Episode 6.
-- [ ] Episode 7.
-- [ ] Episode 8.
-- [ ] Episode 9.
-- [ ] Episode 10.
-
----
-
-# 15. Log Video Links
+# 16. Log Video Links
 
 - [ ] ARG videos.
 - [ ] `nirvana.mp20`
+
+# 17. secrets
+- [ ] link to the aether smp world (chest in the aether_1 structure)
+- [ ] aether smp world uploaded to curseforge
+- [ ] aether smp world.

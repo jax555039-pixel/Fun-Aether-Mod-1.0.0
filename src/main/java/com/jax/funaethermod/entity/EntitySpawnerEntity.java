@@ -2,6 +2,9 @@ package com.jax.funaethermod.entity;
 
 import com.jax.funaethermod.FunAetherMod;
 import com.jax.funaethermod.registry.ModEntities;
+import com.jax.funaethermod.config.FunAetherConfig;
+import com.jax.funaethermod.world.WorldModeData;
+import com.jax.funaethermod.world.WorldModeSelection;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +33,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
      * 30% chance to actually spawn an entity
      * when the timer reaches 10 minutes.
      */
-    private static final float SPAWN_CHANCE = 1.0F;
+    
 
     /*
      * Player health threshold.
@@ -79,7 +82,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
         if (this.level().isClientSide) {
             return;
         }
-
+        
         spawnTimer++;
 
         /*
@@ -100,9 +103,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
         /*
          * 30% chance to spawn something.
          */
-        if (this.random.nextFloat() > SPAWN_CHANCE) {
-            return;
-        }
+        
 
         Player player = this.level().getNearestPlayer(
                 this,
@@ -110,6 +111,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
         );
 
         if (player == null) {
+                this.discard();
             return;
         }
 
@@ -167,6 +169,10 @@ public class EntitySpawnerEntity extends PathfinderMob {
                 )
             );
 
+            boolean aggressive =
+        WorldModeData.get(this.level().getServer()).getMode()
+                == WorldModeSelection.Mode.AGGRESSIVE;
+
         /*
          * Find an entity that is valid for the
          * current environment.
@@ -181,15 +187,19 @@ public class EntitySpawnerEntity extends PathfinderMob {
                 aether,
                 purgatory,
                 subsequence,
-                sd1Ca
+                sd1Ca,
+                aggressive
         );
+
+        
 
         /*
          * No entity matched the current environment.
          */
         if (entityType == null) {
-            return;
-        }
+    this.discard();
+    return;
+}
 
         /*
          * Create the entity.
@@ -282,7 +292,8 @@ public class EntitySpawnerEntity extends PathfinderMob {
             boolean aether,
             boolean purgatory,
             boolean subsequence,
-            boolean sd1Ca
+            boolean sd1Ca,
+            boolean aggressive
     ) {
 
         List<EntityType<?>> possibleEntities =
@@ -297,40 +308,28 @@ public class EntitySpawnerEntity extends PathfinderMob {
 
                 if (subsequence) {
 
-                    possibleEntities.add(
-                            ModEntities.ENTITY2020.get()
-                    );
+                    addIfChance(
+        possibleEntities,
+        ModEntities.ENTITY2020.get(),
+        FunAetherConfig.ENTITY2020_CHANCE.get(),
+        aggressive
+);
 
-                    possibleEntities.add(
-                            ModEntities.ENTITY2020_ATTACK.get()
-                    );
+addIfChance(
+        possibleEntities,
+        ModEntities.ENTITY2020_ATTACK.get(),
+        FunAetherConfig.ENTITY2020_ATTACK_CHANCE.get(),
+        aggressive
+);
+
+                    
 
                     return getRandomEntity(
                             possibleEntities
                     );
                 }
 
-        /*
-        * =========================================================
-        * SD1-CA
-        * =========================================================
-        */
-
-        if (sd1Ca) {
-
-        possibleEntities.add(
-            ModEntities.FAKE.get()
-        );
-
-
-            possibleEntities.add(
-            ModEntities.FAKE_AGGRO.get()
-        );
-
-        return getRandomEntity(
-            possibleEntities
-        );
-        }
+        
     
             
 
@@ -351,9 +350,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
          */
         if (raining) {
 
-            possibleEntities.add(
-                    ModEntities.POORBOY.get()
-            );
+            	addIfChance(possibleEntities, ModEntities.POORBOY.get(), FunAetherConfig.POORBOY_CHANCE.get(), aggressive);
         }
 
 
@@ -374,9 +371,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
                         
         ) {
 
-            possibleEntities.add(
-                    ModEntities.REAL_OBSERVE.get()
-            );
+            addIfChance(possibleEntities, ModEntities.REAL_OBSERVE.get(), FunAetherConfig.REAL_OBSERVE_CHANCE.get(), aggressive);
         }
 
 
@@ -400,9 +395,7 @@ public class EntitySpawnerEntity extends PathfinderMob {
                                     || sd1Ca
         ) {
 
-            possibleEntities.add(
-                    ModEntities.FAKE.get()
-            );
+            addIfChance(possibleEntities, ModEntities.FAKE.get(), FunAetherConfig.FAKE_CHANCE.get(), aggressive);
         }
 
 
@@ -419,9 +412,7 @@ if (
             && !lowHealth
     ) {
 
-        possibleEntities.add(
-            ModEntities.FAKE_AGGRO.get()
-        );
+        addIfChance(possibleEntities, ModEntities.FAKE_AGGRO.get(), FunAetherConfig.FAKE_AGGRO_CHANCE.get(), aggressive);
 }
         
 
@@ -442,10 +433,75 @@ if (
  */
 if (purgatory) {
 
-    possibleEntities.add(
-            ModEntities.TRICK.get()
-    );
+    	addIfChance(possibleEntities, ModEntities.TRICK.get(), FunAetherConfig.TRICK_CHANCE.get(), aggressive);
 
+}
+
+/*
+ * =========================================================
+ * GLUTTONY
+ * =========================================================
+ *
+ * Requirements:
+ * Aether
+ * Night
+ */
+if (aether && night) {
+
+    addIfChance(possibleEntities, ModEntities.GLUTTONY.get(), FunAetherConfig.GLUTTONY_CHANCE.get(), aggressive);
+}
+
+/*
+ * =========================================================
+ * HOLLOW
+ * =========================================================
+ *
+ * Requirements:
+ * Aether or Purgatory
+ */
+if (aether || purgatory) {
+
+    	addIfChance(possibleEntities, ModEntities.HOLLOW.get(), FunAetherConfig.HOLLOW_CHANCE.get(), aggressive);
+}
+
+/*
+ * =========================================================
+ * REAL STALK
+ * =========================================================
+ *
+ * Requirements:
+ * Aether
+ * Rain
+ */
+if (aether && raining) {
+
+    	addIfChance(possibleEntities, ModEntities.REAL_STALK.get(), FunAetherConfig.REAL_STALK_CHANCE.get(), aggressive);
+}
+
+/*
+ * =========================================================
+ * SPORE
+ * =========================================================
+ *
+ * Requirements:
+ * Anywhere
+ * Any weather
+ * Any time
+ * Any player health
+ */
+	addIfChance(possibleEntities, ModEntities.SPORE.get(), FunAetherConfig.SPORE_CHANCE.get(), aggressive);
+
+/*
+ * =========================================================
+ * CORRUPT
+ * =========================================================
+ *
+ * Requirements:
+ * Aether, Purgatory, or SD1-CA
+ */
+if (aether || purgatory || sd1Ca) {
+
+    	addIfChance(possibleEntities, ModEntities.CORRUPT.get(), FunAetherConfig.CORRUPT_CHANCE.get(), aggressive);
 }
 
     /*
@@ -464,9 +520,7 @@ if (purgatory) {
 
         if (overworld && isCave) {
         
-                possibleEntities.add(
-                        ModEntities.ANOMALY_221.get()
-                );
+                	addIfChance(possibleEntities, ModEntities.ANOMALY_221.get(), FunAetherConfig.ANOMALY_221_CHANCE.get(), aggressive);
 
         }
 
@@ -483,7 +537,11 @@ if (purgatory) {
          * - FakeAggro
          * - Trick
          * - Anomaly221
-         *
+         * - gluttony
+         * - hollow
+         * - real stalk
+         * - spore
+         * - corrupt
          * are allowed.
          *
          * Therefore stop here.
@@ -514,9 +572,7 @@ if (purgatory) {
                         && (overworld || aether)
         ) {
 
-            possibleEntities.add(
-                    ModEntities.ENTITY2020.get()
-            );
+           addIfChance(possibleEntities, ModEntities.ENTITY2020.get(), FunAetherConfig.ENTITY2020_CHANCE.get(), aggressive);
         }
 
 
@@ -536,9 +592,7 @@ if (purgatory) {
                         && !lowHealth
         ) {
 
-            possibleEntities.add(
-                    ModEntities.ENTITY2020_ATTACK.get()
-            );
+            addIfChance(possibleEntities, ModEntities.ENTITY2020_ATTACK.get(), FunAetherConfig.ENTITY2020_ATTACK_CHANCE.get(), aggressive);
         }
 
 
@@ -552,6 +606,20 @@ if (purgatory) {
 
       }
     
+      private void addIfChance(
+        List<EntityType<?>> entities,
+        EntityType<?> entity,
+        double baseChance,
+        boolean aggressive
+) {
+    double chance = aggressive
+            ? Math.min(0.85, baseChance + 0.15)
+            : baseChance;
+
+    if (this.random.nextDouble() < chance) {
+        entities.add(entity);
+    }
+}
 
     /*
      * Picks one entity from the valid list.

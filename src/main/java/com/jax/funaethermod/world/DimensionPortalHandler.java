@@ -653,5 +653,3 @@ portalPos.getZ()
 
         }
 }
-
-

@@ -16,6 +16,8 @@ import net.minecraft.network.chat.Component;
 import com.jax.funaethermod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import com.jax.funaethermod.registry.ModSounds;
+import net.minecraft.sounds.SoundEvent;
 
 public class RememberEntity extends PathfinderMob {
 
@@ -62,7 +64,11 @@ public class RememberEntity extends PathfinderMob {
             return;
         }
 
-        
+        ambientTimer++;
+        if (ambientTimer >= 40) {
+            this.playSound(ModSounds.REMEMBER_AMBIENT.get(), 1.0F, 1.0F);
+            ambientTimer = 0;
+        }
 
         Player player = this.level().getNearestPlayer(this, 128.0D);
 
@@ -71,6 +77,8 @@ public class RememberEntity extends PathfinderMob {
         }
 
         if (this.distanceTo(player) <= 5.0F && player instanceof ServerPlayer serverPlayer) {
+            this.discard();
+
         serverPlayer.connection.disconnect(
             Component.literal("error.disconnected.iwzrxynhp1?")
         );

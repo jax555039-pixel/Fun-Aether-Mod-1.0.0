@@ -6,6 +6,8 @@ import com.jax.funaethermod.block.AetherPortalFrameBlock;
 import com.jax.funaethermod.block.PurgatoryGrassBlock;
 import com.jax.funaethermod.block.PurgatoryPortalBlock;
 import com.jax.funaethermod.block.RandomReturnPortalBlock;
+import com.jax.funaethermod.block.SpaceOceanPortalBlock;
+import com.jax.funaethermod.block.ChapelPortalBlock;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -65,6 +67,24 @@ public class ModBlocks {
                         "random_portal",
                         () -> new RandomReturnPortalBlock(
                                 BlockBehaviour.Properties.copy(Blocks.BLACK_WOOL)
+                        )
+                );
+
+        // Space Ocean portal block
+        public static final RegistryObject<Block> SPACE_OCEAN_PORTAL =
+            BLOCKS.register(
+                    "space_ocean_portal",
+                    () -> new SpaceOceanPortalBlock(
+                            BlockBehaviour.Properties.copy(Blocks.STONE)
+                    )
+            );
+
+            // chapel portal block
+            public static final RegistryObject<Block> CHAPEL_PORTAL =
+                BLOCKS.register(
+                        "chapel_portal",
+                        () -> new ChapelPortalBlock(
+                                BlockBehaviour.Properties.copy(Blocks.DIRT)
                         )
                 );
         

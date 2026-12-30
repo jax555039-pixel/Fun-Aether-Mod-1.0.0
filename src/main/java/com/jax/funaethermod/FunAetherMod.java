@@ -6,6 +6,9 @@ import com.jax.funaethermod.registry.ModItems;
 import com.jax.funaethermod.registry.ModSounds;
 import com.jax.funaethermod.network.ModNetwork;
 import com.jax.funaethermod.world.DimensionPortalHandler;
+import com.jax.funaethermod.config.FunAetherConfig;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
 import com.mojang.logging.LogUtils;
 
@@ -35,6 +38,11 @@ public class FunAetherMod {
                 FMLJavaModLoadingContext
                         .get()
                         .getModEventBus();
+
+                        ModLoadingContext.get().registerConfig(
+                            ModConfig.Type.COMMON,
+                            FunAetherConfig.SPEC
+);
 
 
         /*

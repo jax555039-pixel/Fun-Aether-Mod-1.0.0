@@ -75,11 +75,71 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> FAKE_BREATH_TRY =
                 registerSound("fake_breath_try");
 
+    public static final RegistryObject<SoundEvent> REMEMBER_AMBIENT =
+            registerSound("remember_ambient");
+
     public static final RegistryObject<SoundEvent> CORRUPT_CHASE =
                 registerSound("corrupt_chase");
 
     public static final RegistryObject<SoundEvent> CORRUPT_SCREEN_FLASH =
                 registerSound("corrupt_screen_flash");
+
+    public static final RegistryObject<SoundEvent> MINECRAFT =
+            registerSound("minecraft");
+
+    public static final RegistryObject<SoundEvent> OXYGENE =
+            registerSound("oxygene");
+
+    public static final RegistryObject<SoundEvent> MICE_ON_VENUS =
+            registerSound("mice_on_venus");
+
+    public static final RegistryObject<SoundEvent> CLARK =
+            registerSound("clark");
+
+    public static final RegistryObject<SoundEvent> WET_HANDS =
+            registerSound("wet_hands");
+
+    public static final RegistryObject<SoundEvent> DRY_HANDS =
+            registerSound("dry_hands");
+
+    public static final RegistryObject<SoundEvent> DANNY =
+            registerSound("danny");
+
+    public static final RegistryObject<SoundEvent> SWEDEN =
+            registerSound("sweden");
+
+    public static final RegistryObject<SoundEvent> KEY =
+            registerSound("key");
+
+    public static final RegistryObject<SoundEvent> LIVING_MICE =
+            registerSound("living_mice");
+
+    public static final RegistryObject<SoundEvent> SUBWOOFER_LULLABY =
+            registerSound("subwoofer_lullaby");
+
+    public static final RegistryObject<SoundEvent> HAGGSTROM =
+            registerSound("haggstrom");
+
+    public static final RegistryObject<SoundEvent> SD1_CA_AMBIENT =
+            registerSound("sd1_ca_ambient");
+
+    public static final RegistryObject<SoundEvent> PURGATORY_AMBIENT =
+            registerSound("purgatory_ambient");
+
+    public static final RegistryObject<SoundEvent> CHAPEL_AMBIENT =
+            registerSound("chapel_ambient");
+
+    public static final RegistryObject<SoundEvent> SUBSEQUENCE_AMBIENT =
+            registerSound("subsequence_ambient");
+
+    public static final RegistryObject<SoundEvent> SPACE_OCEAN_AMBIENT =
+            registerSound("space_ocean_ambient");
+
+    public static final RegistryObject<SoundEvent> HAVEN_AMBIENT =
+            registerSound("haven_ambient");
+
+    public static final RegistryObject<SoundEvent> SD3_HELL_AMBIENT =
+            registerSound("sd3_hell_ambient");
 
     private static RegistryObject<SoundEvent> registerSound(String name) {
 

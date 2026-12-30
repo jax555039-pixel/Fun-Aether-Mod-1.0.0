@@ -114,5 +114,117 @@
     "sounds": [
       "funaethermod:corrupt_screen_flash"
     ]
+  },
+
+  "key": {
+    "sounds": [
+      "funaethermod:key"
+    ]
+  },
+
+  "living_mice": {
+    "sounds": [
+      "funaethermod:living_mice"
+    ]
+  },
+
+  "subwoofer_lullaby": {
+    "sounds": [
+      "funaethermod:subwoofer_lullaby"
+    ]
+  },
+
+  "sweden": {
+    "sounds": [
+      "funaethermod:sweden"
+    ]
+  },
+
+  "wet_hands": {
+    "sounds": [
+      "funaethermod:wet_hands"
+    ]
+  },
+
+  "dry_hands": {
+    "sounds": [
+      "funaethermod:dry_hands"
+    ]
+  },
+
+  "danny": {
+    "sounds": [
+      "funaethermod:danny"
+    ]
+  },
+
+  "minecraft": {
+    "sounds": [
+      "funaethermod:minecraft"
+    ]
+  },
+
+  "oxygene": {
+    "sounds": [
+      "funaethermod:oxygene"
+    ]
+  },
+
+  "mice_on_venus": {
+    "sounds": [
+      "funaethermod:mice_on_venus"
+    ]
+  },
+
+  "clark": {
+    "sounds": [
+      "funaethermod:clark"
+    ]
+  },
+
+  "haggstrom": {
+    "sounds": [
+      "funaethermod:haggstrom"
+    ]
+  },
+
+  "sd1_ca_ambient": {
+    "sounds": [
+      "funaethermod:sd1_ca_ambient"
+    ]
+  },
+
+  "purgatory_ambient": {
+    "sounds": [
+      "funaethermod:purgatory_ambient"
+    ]
+  },
+
+  "chapel_ambient": {
+    "sounds": [
+      "funaethermod:chapel_ambient"
+    ]
+  },
+  "subsequence_ambient": {
+    "sounds": [
+      "funaethermod:subsequence_ambient"
+    ]
+  },
+  "space_ocean_ambient": {
+    "sounds": [
+      "funaethermod:space_ocean_ambient"
+    ]
+  },
+  "haven_ambient": {
+    "sounds": [
+      "funaethermod:haven_ambient"
+    ]
+  },
+
+  "sd3_hell_ambient": {
+    "sounds": [
+      "funaethermod:sd3_hell_ambient"
+    ]
   }
 }
+

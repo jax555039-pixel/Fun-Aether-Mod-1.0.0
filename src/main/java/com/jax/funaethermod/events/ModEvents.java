@@ -40,6 +40,15 @@ public class ModEvents {
         }
 
         /*
+         * Aether dimension.
+         */
+        if (level.dimension().location().toString()
+                .equals("funaethermod:aether")) {
+
+            StructureManager.onLoad(level);
+        }
+
+        /*
          * Haven dimension.
          */
         if (level.dimension().location().toString()
@@ -65,5 +74,23 @@ public class ModEvents {
 
             StructureManager.onLoad(level);
         }
+
+        /*
+         * Space Ocean dimension.
+         */
+        if (level.dimension().location().toString()
+                .equals("funaethermod:space_ocean")) {
+
+            StructureManager.onLoad(level);
+        }
+
+        /*
+ * Purgatory dimension.
+ */
+if (level.dimension().location().toString()
+        .equals("funaethermod:purgatory")) {
+
+    StructureManager.onLoad(level);
+}
     }
 }

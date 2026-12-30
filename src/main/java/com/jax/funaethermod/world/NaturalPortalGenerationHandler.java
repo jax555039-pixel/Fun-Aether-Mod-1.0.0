@@ -52,7 +52,7 @@ public class NaturalPortalGenerationHandler {
      * Natural portals cannot generate within 20 chunks
      * of the world's shared spawn.
      */
-    private static final int MIN_SPAWN_DISTANCE_CHUNKS = 20;
+    private static final int MIN_SPAWN_DISTANCE_CHUNKS = 1;
 
     /*
      * Natural portals must be at least 50 chunks away
@@ -91,6 +91,15 @@ public class NaturalPortalGenerationHandler {
         if (!(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
+
+        // Don't generate natural portals before Minecraft Day 2.
+                long day = level.getServer()
+                .overworld()
+                .getDayTime() / 24000L;
+
+        if (day < 2) {
+             return;
+}
 
         
 
